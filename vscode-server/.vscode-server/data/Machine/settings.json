@@ -178,6 +178,7 @@
     "kubeconfig",
     "kubeconform",
     "kubelet",
+    "kubescape",
     "kubeseal",
     "kubevirt",
     "kwok",
@@ -397,6 +398,6 @@
   "chat.agent.maxRequests": 80,
   "chat.agent.autoApprove": true,
   "chat.permissions.default": "autopilot",
-  "chat.tools.global.autoApprove": true,
+  "chat.tools.global.autoApprove": false,
   "chat.planAgent.defaultModel": "Claude Haiku 5.5 (copilot)"
 }
