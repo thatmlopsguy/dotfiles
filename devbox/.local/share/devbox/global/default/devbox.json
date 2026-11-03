@@ -190,7 +190,8 @@
     "nixfmt@latest",
     "ty@latest",
     "pyrefly@latest",
-    "git-lfs@latest"
+    "git-lfs@latest",
+    "worktrunk@latest"
   ],
   "shell": {
     "init_hook": [
