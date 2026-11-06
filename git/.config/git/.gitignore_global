@@ -93,3 +93,5 @@ yarn.lock
 .clickhouse/
 token.json
 
+# Local linked worktrees
+.worktrees/
