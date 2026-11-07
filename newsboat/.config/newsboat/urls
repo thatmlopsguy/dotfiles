@@ -154,6 +154,7 @@ https://www.wiz.io/blog/rss                                   "security" "~Wiz"
 https://cloudsmith.com/rss/blog.xml                           "security" "~Cloudsmith"
 https://www.chainguard.dev/api/rss                            "security" "~Chainguard"
 https://www.aikido.dev/blog/rss.xml                           "security" "~Aikido"
+https://www.ox.security/feed/                                 "security" "~OX Security"
 
 "* Identity --------------------------------------------------------------------------------"
 # https://www.okta.com/rss.xml                                 "identity" "~Okta"
