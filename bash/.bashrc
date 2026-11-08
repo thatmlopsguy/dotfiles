@@ -142,8 +142,13 @@ eval "$(starship init bash)"
 # homebrew
 eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
 
-# devbox
-eval "$(devbox global shellenv)"
+# devbox global packages (static instead of `devbox global shellenv` for fast startup)
+DEVBOX_GLOBAL_BIN="$HOME/.local/share/devbox/global/default/.devbox/nix/profile/default/bin"
+case ":$PATH:" in
+    *":$DEVBOX_GLOBAL_BIN:"*) ;;
+    *) PATH="$DEVBOX_GLOBAL_BIN:$PATH" ;;
+esac
+unset DEVBOX_GLOBAL_BIN
 
 # thefuck
 eval $(thefuck --alias)

@@ -113,6 +113,7 @@ https://www.g-ftech.com/feed.xml                              "Blog" "~G factor 
 https://docs.litellm.ai/blog/rss.xml                          "Blog" "~LiteLLM"
 https://roadie.io/blog/rss.xml                                "Blog" "~Roadie"
 https://agentdesktop.dev/blog/index.xml                       "Blog" "~Agent Desktop"
+https://www.signadot.com/rss.xml                              "Blog" "~Signadot"
 
 "* cncf ------------------------------------------------------------------------------------"
 https://kubernetes.io/feed.xml                                "cncf" "~Kubernetes"
@@ -209,6 +210,7 @@ https://whitneylee.com/feed.xml                       "PersonalBlog" "~Whitney L
 
 "* Youtube ---------------------------------------------------------------------------------"
 # https://www.youtube.com/feeds/videos.xml?channel_id=
+https://www.youtube.com/feeds/videos.xml?channel_id=UCdxd6zr7fODcJTpnUYYWz5g "Youtube" "~YT PlanetScale"
 https://www.youtube.com/feeds/videos.xml?channel_id=UCZgt6AzoyjslHTC9dz0UoTw "Youtube" "~YT BytebyteGo"
 https://www.youtube.com/feeds/videos.xml?channel_id=UC-4nsAH5j9AIhv5tHoQSP9g "Youtube" "~YT Interview Pen"
 https://www.youtube.com/feeds/videos.xml?channel_id=UCfz8x0lVzJpb_dgWm9kPVrw "Youtube" "~YT DevOps Toolkit"
@@ -226,8 +228,6 @@ https://www.youtube.com/feeds/videos.xml?channel_id=UC4MdpjzjPuop_qWNAvR23JA "Yo
 https://www.youtube.com/feeds/videos.xml?channel_id=UCIEB4YTb873fpFi7vyi_p0w "Youtube" "~YT Julie Ng"
 https://www.youtube.com/feeds/videos.xml?channel_id=UCzd8R3vkpllD4CJn_5g5sKg "Youtube" "~YT VMware Tanzu"
 https://www.youtube.com/feeds/videos.xml?channel_id=UCvUB9GdrAZ4xPB238KLwDVQ "Youtube" "~YT The Good Guy"
-https://www.youtube.com/feeds/videos.xml?channel_id=UCQJoT6HfpDIc_A75RLWHGuw "Youtube" "~YT Tech with Soleyman"
-https://www.youtube.com/feeds/videos.xml?channel_id=UCck1m7zZdzioiUzqhzpdNPw "Youtube" "~YT Tech with Lucy"
 https://www.youtube.com/feeds/videos.xml?channel_id=UC6z3JmrOvKjAHmM2_R4l2Tw "Youtube" "~YT Stack Simplify"
 https://www.youtube.com/feeds/videos.xml?channel_id=UCqaMmSBPrnPc8HBv771a9Ug "Youtube" "~YT Rodie"
 https://www.youtube.com/feeds/videos.xml?channel_id=UCyvmhbPrVQpCq9evjeRpnCg "Youtube" "~YT Open Appsec"
