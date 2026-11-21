@@ -119,7 +119,7 @@
     "hubble@latest",
     "zizmor@latest",
     "falcoctl@latest",
-    "karmor@latest",
+    "github:NixOS/nixpkgs/55ba7f49ef2962b42cbd126522b7df5f95037679#karmor",
     "kyverno-chainsaw@latest",
     "newsraft@latest",
     "fabric-ai@latest",
@@ -144,7 +144,7 @@
     "cue@latest",
     "pluto@latest",
     "argo-workflows@latest",
-    "tektoncd-cli@latest",
+    "github:NixOS/nixpkgs/55ba7f49ef2962b42cbd126522b7df5f95037679#tektoncd-cli",
     "grype@latest",
     "syft@latest",
     "rabbitmq-server@latest",
@@ -191,7 +191,9 @@
     "ty@latest",
     "pyrefly@latest",
     "git-lfs@latest",
-    "worktrunk@latest"
+    "worktrunk@latest",
+    "openspec@latest",
+    "shellharden@latest"
   ],
   "shell": {
     "init_hook": [
