@@ -193,7 +193,8 @@
     "git-lfs@latest",
     "worktrunk@latest",
     "openspec@latest",
-    "shellharden@latest"
+    "shellharden@latest",
+    "openbao@latest"
   ],
   "shell": {
     "init_hook": [
