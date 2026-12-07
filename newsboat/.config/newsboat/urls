@@ -183,9 +183,7 @@ https://incident.io/blog.xml                                  "SRE" "~Incident.i
 "* Research --------------------------------------------------------------------------------"
 https://lfaidata.foundation/feed/                             "ResearchBlog" "~LF AI"
 https://huggingface.co/blog/feed.xml                          "ResearchBlog" "~Huggingface"
-https://blog.salesforceairesearch.com/rss/                    "ResearchBlog" "~Salesforce"
 https://deepmind.google/blog/rss.xml                          "ResearchBlog" "~Deepmind"
-https://blog.roboflow.com/rss/                                "ResearchBlog" "~Roboflow"
 https://pytorch.org/feed/                                     "ResearchBlog" "~pytorch"
 https://modal.com/blog/atom.xml                               "ResearchBlog" "~Modal"
 https://www.anyscale.com/rss.xml                              "ResearchBlog" "~Anyscale"
@@ -213,6 +211,7 @@ https://whitneylee.com/feed.xml                       "PersonalBlog" "~Whitney L
 
 "* Youtube ---------------------------------------------------------------------------------"
 # https://www.youtube.com/feeds/videos.xml?channel_id=
+https://www.youtube.com/feeds/videos.xml?channel_id=UCN9PPqlTtVxlcpbQ-NWpfZQ "Youtube" "~YT Agent Substrate"
 https://www.youtube.com/feeds/videos.xml?channel_id=UCdxd6zr7fODcJTpnUYYWz5g "Youtube" "~YT PlanetScale"
 https://www.youtube.com/feeds/videos.xml?channel_id=UCZgt6AzoyjslHTC9dz0UoTw "Youtube" "~YT BytebyteGo"
 https://www.youtube.com/feeds/videos.xml?channel_id=UC-4nsAH5j9AIhv5tHoQSP9g "Youtube" "~YT Interview Pen"
