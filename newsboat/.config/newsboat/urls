@@ -141,6 +141,7 @@ https://opentofu.org/blog/rss.xml                             "cncf" "~OpenTofu"
 https://medium.com/feed/buildpacks                            "cncf" "~Buildpacks"
 https://theagentrouter.ai/blog/rss.xml                        "cncf" "~Agent Router"
 https://goharbor.io/blog/index.xml                            "cncf" "~Harbor"
+https://openriti.dev/blog/atom.xml                            "cncf" "~OpenRiti"
 
 "* Security --------------------------------------------------------------------------------"
 https://slsa.dev/feed.xml                                     "security" "~SLSA"
