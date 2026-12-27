@@ -5,6 +5,9 @@ set +H
 
 # Start the profiler at the top of the .zshrc file to capture the entire startup time,
 # including plugins and themes.
+# To enable profiling, set ZSH_PROFILE_STARTUP before sourcing this file.
+# Example:
+#   ZSH_PROFILE_STARTUP=1 zsh
 if [ -n "${ZSH_PROFILE_STARTUP:+x}" ]; then
   zmodload zsh/zprof
 fi
@@ -28,7 +31,7 @@ export ZSH="$HOME/.oh-my-zsh"
 # See https://github.com/ohmyzsh/ohmyzsh/wiki/Themes
 # https://github.com/romkatv/powerlevel10k?tab=readme-ov-file#oh-my-zsh
 #ZSH_THEME="powerlevel10k/powerlevel10k"
-ZSH_THEME=""
+ZSH_THEME="" # disable OMZ theme for Starship
 
 # Set list of themes to pick from when loading at random
 # Setting this variable when ZSH_THEME=random will cause zsh to load
@@ -93,7 +96,7 @@ DISABLE_AUTO_TITLE="true"
 # Standard plugins can be found in $ZSH/plugins/
 # Custom plugins may be added to $ZSH_CUSTOM/plugins/
 # Example format: plugins=(rails git textmate ruby lighthouse)
-# Add wisely, as too many plugins slow down shell startup.
+## Oh-My-Zsh Setting
 plugins=(
   git
   gh
@@ -102,13 +105,14 @@ plugins=(
   kubectl
   history
   mise
+  enhancd
   # plugins below require install
   # zsh-ssh
   # zsh-autosuggestions
-  #zsh-syntax-highlighting
-  #fast-syntax-highlighting
-  #zsh-autocomplete
+  # fast-syntax-highlighting
+  # zsh-autocomplete
   # autoswitch_virtualenv
+  # zsh-syntax-highlighting
  )
 
 source $ZSH/oh-my-zsh.sh
@@ -150,22 +154,24 @@ if [ -f ~/.functions ]; then
     . ~/.functions
 fi
 
+# # Initialize tools
 # Set up fzf key bindings and fuzzy completion
 [ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
 
 # starship
-eval "$(starship init zsh)"
+if command -v starship &> /dev/null; then
+    eval "$(starship init zsh)"
+fi
 
 # homebrew
 eval $(/home/linuxbrew/.linuxbrew/bin/brew shellenv)
 
-# mise
-#eval "$(~/.local/bin/mise activate zsh)"
-
 # thefuck
-#eval "$(thefuck --alias)"
+if command -v thefuck &>/dev/null; then
+    eval $(thefuck --alias)
+fi
 
-# zoxide
+# zoxide (see enhancd)
 if command -v zoxide &> /dev/null; then
     eval "$(zoxide init zsh)"
 fi
@@ -178,14 +184,21 @@ if command -v direnv &> /dev/null; then
     eval "$(direnv hook zsh)"
 fi
 
-# kubectl
+# kubectl (via plugin)
 # source <(kubectl completion zsh)
 
+# mise (via plugin)
+#eval "$(~/.local/bin/mise activate zsh)"
+
 # fnm
-eval "$(fnm env --use-on-cd --shell zsh)"
+if command -v fnm &> /dev/null; then
+    eval "$(fnm env --use-on-cd --shell zsh)"
+fi
 
 # worktrunk
-if command -v wt >/dev/null 2>&1; then eval "$(command wt config shell init zsh)"; fi
+if command -v wt >/dev/null 2>&1; then
+  eval "$(command wt config shell init zsh)"
+fi
 
 # Finish the profiler and print the results
 if [ -n "${ZSH_PROFILE_STARTUP:+x}" ]; then

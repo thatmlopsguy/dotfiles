@@ -41,10 +41,13 @@ fi
 # machine info
 alias hdu='ncdu --color dark -rr -x --exclude .git --exclude node_modules'
 alias disk_usage='sudo ncdu --color dark -rr -x --exclude .git --exclude node_modules /'
+alias diskinfo='df -h'
 alias meminfo="free -m -l -t"
+alias cpuinfo='lscpu'
 alias cpufreq='watch grep \"cpu MHz\" /proc/cpuinfo'
 alias ip_ext="curl https://icanhazip.com"
 alias ip_int="ifconfig | sed -En 's/127.0.0.1//;s/.*inet (addr:)?(([0-9]*\.){3}[0-9]*).*/\2/p'"
+alias ports='sudo netstat -tulanp'
 
 # homebrew
 alias bclean='brew cleanup -s'
@@ -120,6 +123,7 @@ alias df='df -kTh'
 alias less='less -R'
 alias emacs='emacs -nw'
 alias rsync='rsync -azvP'
+alias vc='code'
 
 # date
 alias date_iso_8601='date "+%Y%m%dT%H%M%S"'

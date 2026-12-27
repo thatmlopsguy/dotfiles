@@ -116,3 +116,4 @@ Articles and other links that helped me create these dotfiles:
 - [Rust Utilities](https://rustutils.com/)
 - [Terminal Trove](https://terminaltrove.com/list/) - terminal tools
 - [Awesome Modern CLI](https://github.com/thegdsks/awesome-modern-cli) - awesome modern CLI tools
+- [Terminal Guide](https://www.terminal.guide/)
