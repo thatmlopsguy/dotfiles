@@ -10,9 +10,6 @@
 export DOTFILES="${HOME}/code/github/dotfiles"
 export NOTE_DIR="${HOME}/documents/notes"
 
-# Zsh
-export ZSH_CUSTOM="${HOME}/.oh-my-zsh/custom"
-
 # Krew is the plugin manager for kubectl command-line tool
 # https://krew.sigs.k8s.io/
 export PATH="${KREW_ROOT:-$HOME/.krew}/bin:$PATH"

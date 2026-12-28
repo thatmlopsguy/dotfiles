@@ -19,6 +19,9 @@
   "editor.minimap.enabled": true,
   "editor.fontSize": 14,
   "editor.fontFamily": "MesloLGS NF, Consolas, 'Courier New', monospace",
+  // Terminal settings (Nerd Font needed for eza --icons glyphs)
+  "terminal.integrated.fontFamily": "MesloLGS NF",
+  "terminal.integrated.fontSize": 14,
   "editor.rulers": [
     80,
     120

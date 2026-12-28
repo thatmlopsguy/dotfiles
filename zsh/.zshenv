@@ -5,6 +5,9 @@
 # keep PATH entries unique
 typeset -U path PATH
 
+# Don't let Ubuntu's /etc/zsh/zshrc run compinit; ~/.zshrc runs it (deferred via zinit)
+skip_global_compinit=1
+
 # rustup
 . "$HOME/.cargo/env"
 

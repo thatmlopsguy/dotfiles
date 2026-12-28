@@ -3,148 +3,89 @@
 #
 set +H
 
-# Start the profiler at the top of the .zshrc file to capture the entire startup time,
-# including plugins and themes.
-# To enable profiling, set ZSH_PROFILE_STARTUP before sourcing this file.
-# Example:
-#   ZSH_PROFILE_STARTUP=1 zsh
+# To profile startup: ZSH_PROFILE_STARTUP=1 zsh -i -c exit
 if [ -n "${ZSH_PROFILE_STARTUP:+x}" ]; then
   zmodload zsh/zprof
 fi
 
-# Enable Powerlevel10k instant prompt. Should stay close to the top of ~/.zshrc.
-# Initialization code that may require console input (password prompts, [y/n]
-# confirmations, etc.) must go above this block; everything else may go below.
-#if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
-#  source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
-#fi
-
-# If you come from bash you might have to change your $PATH.
-# export PATH=$HOME/bin:/usr/local/bin:$PATH
-
-# Path to your oh-my-zsh installation.
-export ZSH="$HOME/.oh-my-zsh"
-
-# Set name of the theme to load --- if set to "random", it will
-# load a random theme each time oh-my-zsh is loaded, in which case,
-# to know which specific one was loaded, run: echo $RANDOM_THEME
-# See https://github.com/ohmyzsh/ohmyzsh/wiki/Themes
-# https://github.com/romkatv/powerlevel10k?tab=readme-ov-file#oh-my-zsh
-#ZSH_THEME="powerlevel10k/powerlevel10k"
-ZSH_THEME="" # disable OMZ theme for Starship
-
-# Set list of themes to pick from when loading at random
-# Setting this variable when ZSH_THEME=random will cause zsh to load
-# a theme from this variable instead of looking in $ZSH/themes/
-# If set to an empty array, this variable will have no effect.
-# ZSH_THEME_RANDOM_CANDIDATES=( "robbyrussell" "agnoster" )
-
-# To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
-#[[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
-#typeset -g POWERLEVEL9K_INSTANT_PROMPT=quiet
-
-# Uncomment the following line to use case-sensitive completion.
-# CASE_SENSITIVE="true"
-
-# Uncomment the following line to use hyphen-insensitive completion.
-# Case-sensitive completion must be off. _ and - will be interchangeable.
-# HYPHEN_INSENSITIVE="true"
-
-# Uncomment one of the following lines to change the auto-update behavior
-# zstyle ':omz:update' mode disabled  # disable automatic updates
-# zstyle ':omz:update' mode auto      # update automatically without asking
-# zstyle ':omz:update' mode reminder  # just remind me to update when it's time
-
-# Uncomment the following line to change how often to auto-update (in days).
-# zstyle ':omz:update' frequency 13
-
-# Uncomment the following line if pasting URLs and other text is messed up.
-# DISABLE_MAGIC_FUNCTIONS="true"
-
-# Uncomment the following line to disable colors in ls.
-# DISABLE_LS_COLORS="true"
-
-# Uncomment the following line to disable auto-setting terminal title.
-DISABLE_AUTO_TITLE="true"
-
-# Uncomment the following line to enable command auto-correction.
-# ENABLE_CORRECTION="true"
-
-# Uncomment the following line to display red dots whilst waiting for completion.
-# You can also set it to another string to have that shown instead of the default red dots.
-# e.g. COMPLETION_WAITING_DOTS="%F{yellow}waiting...%f"
-# Caution: this setting can cause issues with multiline prompts in zsh < 5.7.1 (see #5765)
-# COMPLETION_WAITING_DOTS="true"
-
-# Uncomment the following line if you want to disable marking untracked files
-# under VCS as dirty. This makes repository status check for large repositories
-# much, much faster.
-# DISABLE_UNTRACKED_FILES_DIRTY="true"
-
-# Uncomment the following line if you want to change the command execution time
-# stamp shown in the history command output.
-# You can set one of the optional three formats:
-# "mm/dd/yyyy"|"dd.mm.yyyy"|"yyyy-mm-dd"
-# or set a custom format using the strftime function format specifications,
-# see 'man strftime' for details.
-# HIST_STAMPS="mm/dd/yyyy"
-
-# Would you like to use another custom folder than $ZSH/custom?
-# ZSH_CUSTOM=/path/to/new-custom-folder
-
-# Which plugins would you like to load?
-# Standard plugins can be found in $ZSH/plugins/
-# Custom plugins may be added to $ZSH_CUSTOM/plugins/
-# Example format: plugins=(rails git textmate ruby lighthouse)
-## Oh-My-Zsh Setting
-plugins=(
-  git
-  gh
-  docker
-  docker-compose
-  kubectl
-  history
-  mise
-  enhancd
-  # plugins below require install
-  # zsh-ssh
-  # zsh-autosuggestions
-  # fast-syntax-highlighting
-  # zsh-autocomplete
-  # autoswitch_virtualenv
-  # zsh-syntax-highlighting
- )
-
-source $ZSH/oh-my-zsh.sh
-
-# User configuration
-
-# export MANPATH="/usr/local/man:$MANPATH"
-
-# You may need to manually set your language environment
-# export LANG=en_US.UTF-8
-
-# Preferred editor for local and remote sessions
-# if [[ -n $SSH_CONNECTION ]]; then
-#   export EDITOR='vim'
-# else
-#   export EDITOR='mvim'
-# fi
-
-# Compilation flags
-# export ARCHFLAGS="-arch x86_64"
-
-# Set personal aliases, overriding those provided by oh-my-zsh libs,
-# plugins, and themes. Aliases can be placed here, though oh-my-zsh
-# users are encouraged to define aliases within the ZSH_CUSTOM folder.
-# For a full list of active aliases, run `alias`.
-#
-# Example aliases
-# alias zshconfig="mate ~/.zshrc"
-# alias ohmyzsh="mate ~/.oh-my-zsh"
-if [[ -f ~/.aliases ]]; then
-    source ~/.aliases
+# ------------------------------------------------------------------------------
+# zinit (https://github.com/zdharma-continuum/zinit)
+# Plugins load in "turbo" mode (wait), i.e. right after the first prompt is
+# drawn, so they don't block startup. Update with: zinit self-update && zinit update
+# ------------------------------------------------------------------------------
+ZINIT_HOME="${XDG_DATA_HOME:-$HOME/.local/share}/zinit/zinit.git"
+if [[ ! -f "$ZINIT_HOME/zinit.zsh" ]]; then
+  print -P "%F{33}Installing zinit...%f"
+  command mkdir -p "${ZINIT_HOME:h}"
+  command git clone --depth=1 https://github.com/zdharma-continuum/zinit.git "$ZINIT_HOME"
 fi
+# Preset so zinit doesn't probe $commands[eza/exa/tree] (forces a full PATH scan)
+typeset -gA ZINIT
+ZINIT[LIST_COMMAND]='eza --color=always --tree --icons -L3'
+# zinit runs `hash -f` on load, eagerly scanning every PATH dir (~170ms with the
+# /mnt/c Windows dirs on WSL); skip it, zsh fills the command hash lazily anyway.
+hash() { [[ "$1" == -f && $# -eq 1 ]] || builtin hash "$@"; }
+source "$ZINIT_HOME/zinit.zsh"
+unfunction hash
+
+# Oh My Zsh libs/plugins are loaded as zinit snippets (OMZL::/OMZP::) and expect these
+ZSH_CACHE_DIR="${XDG_CACHE_HOME:-$HOME/.cache}/zsh/omz"
+ZSH_COMPDUMP="${XDG_CACHE_HOME:-$HOME/.cache}/zsh/zcompdump-${ZSH_VERSION}"
+[[ -d "$ZSH_CACHE_DIR/completions" ]] || command mkdir -p "$ZSH_CACHE_DIR/completions"
+fpath=("$ZSH_CACHE_DIR/completions" $fpath)
+autoload -Uz is-at-least
+# starship draws the prompt, so OMZ's async git prompt handlers aren't needed
+zstyle ':omz:alpha:lib:git' async-prompt no
+
+# compinit -C (no security audit/rescan; slow on WSL due to /mnt/c in PATH),
+# with a full check at most once a day. Force a rebuild: rm "$ZSH_COMPDUMP"
+_zinit_compinit() {
+  setopt local_options extended_glob
+  autoload -Uz compinit
+  if [[ -n ${ZSH_COMPDUMP}(#qN.mh-20) ]]; then
+    compinit -C -d "$ZSH_COMPDUMP"
+  else
+    compinit -i -d "$ZSH_COMPDUMP"
+    command touch "$ZSH_COMPDUMP"
+  fi
+  zicdreplay -q
+}
+
+# Needed before the first prompt (history is read right after .zshrc)
+zinit for \
+  OMZL::history.zsh \
+  OMZL::key-bindings.zsh
+
+zinit wait lucid for \
+  OMZL::clipboard.zsh \
+  OMZL::completion.zsh \
+  OMZL::directories.zsh \
+  OMZL::functions.zsh \
+  OMZL::git.zsh \
+  OMZL::grep.zsh \
+  OMZL::misc.zsh \
+  OMZL::theme-and-appearance.zsh \
+  OMZP::git \
+  OMZP::gh \
+  OMZP::docker \
+  OMZP::docker-compose \
+  OMZP::kubectl \
+  OMZP::history \
+  OMZP::mise \
+  atload'_zinit_compinit; [[ -f ~/.aliases ]] && source ~/.aliases' \
+    zdharma-continuum/null
+
+# Optional plugins (uncomment to enable)
+# zinit wait lucid for \
+#   sunlei/zsh-ssh \
+#   MichaelAquilina/zsh-autoswitch-virtualenv \
+#   atload'_zsh_autosuggest_start' zsh-users/zsh-autosuggestions \
+#   zdharma-continuum/fast-syntax-highlighting
+
+# ------------------------------------------------------------------------------
+# User configuration
+# ------------------------------------------------------------------------------
+# ~/.aliases is sourced after the turbo plugins above so its aliases take precedence
 
 if [ -f ~/.exports ]; then
     . ~/.exports
@@ -155,35 +96,42 @@ if [ -f ~/.functions ]; then
 fi
 
 # # Initialize tools
+# Source the output of `<cmd> <args...>`, cached in ~/.cache/zsh/init. The cache is
+# regenerated when the binary is upgraded (newer mtime or different resolved path,
+# e.g. a new nix store path). Clear it with: rm -rf ~/.cache/zsh/init
+_cached_eval() {
+  local name="$1" bin
+  # whence -p avoids $commands, which would re-hash every PATH dir (slow /mnt/c on WSL)
+  bin="$(whence -p "$2")" || return 0
+  local cache="${XDG_CACHE_HOME:-$HOME/.cache}/zsh/init/${name}.zsh"
+  local stamp="# ${bin:A}" first=""
+  [[ -r "$cache" ]] && IFS= read -r first < "$cache"
+  if [[ "$first" != "$stamp" || "$bin" -nt "$cache" ]]; then
+    mkdir -p "${cache:h}"
+    { print -r -- "$stamp"; "$bin" "${@:3}" } >| "$cache" 2>/dev/null || return 1
+  fi
+  source "$cache"
+}
+
 # Set up fzf key bindings and fuzzy completion
 [ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
 
 # starship
-if command -v starship &> /dev/null; then
-    eval "$(starship init zsh)"
-fi
+_cached_eval starship starship init zsh
 
 # homebrew
-eval $(/home/linuxbrew/.linuxbrew/bin/brew shellenv)
+_cached_eval brew /home/linuxbrew/.linuxbrew/bin/brew shellenv
 
-# zoxide (see enhancd)
-if command -v zoxide &> /dev/null; then
-    eval "$(zoxide init zsh)"
-fi
+# zoxide
+_cached_eval zoxide zoxide init zsh
 
 # Load Angular CLI autocompletion.
 #source <(ng completion script)
 
 # direnv
-if command -v direnv &> /dev/null; then
-    eval "$(direnv hook zsh)"
-fi
+_cached_eval direnv direnv hook zsh
 
-# kubectl (via plugin)
-# source <(kubectl completion zsh)
-
-# mise (via plugin)
-#eval "$(~/.local/bin/mise activate zsh)"
+# kubectl and mise are loaded via zinit (OMZP::kubectl, OMZP::mise)
 
 # fnm
 if command -v fnm &> /dev/null; then
@@ -191,9 +139,9 @@ if command -v fnm &> /dev/null; then
 fi
 
 # worktrunk
-if command -v wt >/dev/null 2>&1; then
-  eval "$(command wt config shell init zsh)"
-fi
+_cached_eval worktrunk wt config shell init zsh
+
+unfunction _cached_eval
 
 # Finish the profiler and print the results
 if [ -n "${ZSH_PROFILE_STARTUP:+x}" ]; then

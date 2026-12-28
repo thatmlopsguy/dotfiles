@@ -36,6 +36,8 @@ A [Nerd Font](https://www.nerdfonts.com/) installed and enabled in your terminal
 
 Visit `https://webinstall.dev/nerdfont` and follow the instructions to install the Nerd Font.
 
+The configs (VS Code, alacritty) use `MesloLGS NF`. When using VS Code with WSL, the font must be installed on Windows; see [vscode/README.md](vscode/README.md#terminal-icons-eza-starship-etc).
+
 ## Utilities
 
 This is a long list, so here is a table of content with tl;dr summaries:

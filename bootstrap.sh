@@ -13,7 +13,7 @@ INTERACTIVE=false
 DOTFILES_REPO="https://github.com/thatmlopsguy/dotfiles"
 DOTFILES="${HOME}/code/github/dotfiles"
 DEFAULT_SHELL="/usr/bin/zsh"
-ENABLE_OH_MY_ZSH=true
+ENABLE_ZINIT=true
 ENABLE_BASH_IT=false
 ENABLE_STARSHIP=true
 ENABLE_DEVBOX=true
@@ -133,11 +133,14 @@ fi
 # stow */
 
 # --- Configure zsh
-if [[ ! -d "${HOME}/.oh-my-zsh" && "${ENABLE_OH_MY_ZSH}" = true ]]; then
-    echo "Installing oh-my-zsh ..."
-    sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" "" --unattended
+# zinit self-installs on first zsh start (see zsh/.zshrc); pre-install it here
+ZINIT_HOME="${XDG_DATA_HOME:-${HOME}/.local/share}/zinit/zinit.git"
+if [[ ! -d "${ZINIT_HOME}" && "${ENABLE_ZINIT}" = true ]]; then
+    echo "Installing zinit ..."
+    mkdir -p "$(dirname "${ZINIT_HOME}")"
+    git clone --depth=1 https://github.com/zdharma-continuum/zinit.git "${ZINIT_HOME}"
 else
-    echo "✅ oh-my-zsh already installed"
+    echo "✅ zinit already installed"
 fi
 
 # Set default shell to zsh
