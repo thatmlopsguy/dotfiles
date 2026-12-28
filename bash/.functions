@@ -190,3 +190,20 @@ function cpr() {
   cd "../$branch" || return
   echo "Switched to new worktree for PR #$pr: $branch"
 }
+
+# devbox global is put on PATH statically (see ~/.zshenv / ~/.bashrc) instead of
+# `devbox global shellenv`, so mark it active for `devbox global` commands to
+# silence the "devbox global is not activated" warning. DIRENV_DIR tells devbox
+# the env auto-refreshes (the static PATH points at the live nix profile), which
+# silences the "environment may be out of date" warning after add/update.
+function devbox() {
+  if [[ "$1" == global ]]; then
+    local global_dir="$HOME/.local/share/devbox/global/default"
+    local global_hash
+    global_hash=$(printf '%s' "$global_dir" | sha256sum | cut -d' ' -f1)
+    DEVBOX_PATH_STACK="DEVBOX_NIX_ENV_PATH_${global_hash}:DEVBOX_INIT_PATH" \
+      DIRENV_DIR="-$global_dir" command devbox "$@"
+  else
+    command devbox "$@"
+  fi
+}

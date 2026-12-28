@@ -6,7 +6,7 @@
     "tmux@latest",
     "fzf@latest",
     "stow@latest",
-    "ranger@latest",
+    "ranger@1.9.4-unstable-2026-09-09",
     "tokei@latest",
     "eza@latest",
     "bat@latest",
