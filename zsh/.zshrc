@@ -166,11 +166,6 @@ fi
 # homebrew
 eval $(/home/linuxbrew/.linuxbrew/bin/brew shellenv)
 
-# thefuck
-if command -v thefuck &>/dev/null; then
-    eval $(thefuck --alias)
-fi
-
 # zoxide (see enhancd)
 if command -v zoxide &> /dev/null; then
     eval "$(zoxide init zsh)"
