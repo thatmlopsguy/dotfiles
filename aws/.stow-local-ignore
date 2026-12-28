@@ -1,1 +1,6 @@
-.aws/credentials
+^/\.aws/credentials$
+
+# stow built-in defaults (replaced by this file)
+\.git
+\.gitignore
+^/README.*

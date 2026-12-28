@@ -9,14 +9,10 @@
 set -e  # Exit on error (but we use || true for optional steps)
 
 # Configuration
-INTERACTIVE=false
 DOTFILES_REPO="https://github.com/thatmlopsguy/dotfiles"
 DOTFILES="${HOME}/code/github/dotfiles"
-DEFAULT_SHELL="/usr/bin/zsh"
 ENABLE_ZINIT=true
-ENABLE_BASH_IT=false
 ENABLE_STARSHIP=true
-ENABLE_DEVBOX=true
 ENABLE_MISE=true
 ENABLE_HOMEBREW=true
 
@@ -63,6 +59,7 @@ echo "Current default shell: $SHELL"
 DISTRO=""
 if [[ "${OS}" == "Linux" ]]; then
     if [[ -f /etc/os-release ]] ; then
+        # shellcheck source=/dev/null
         . /etc/os-release
         DISTRO=$ID
         echo "Linux Distribution: $DISTRO"

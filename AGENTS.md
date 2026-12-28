@@ -6,15 +6,18 @@ This repository contains dotfiles managed by GNU Stow. It primarily consists of 
 
 ```sh
 .dotfiles/
-├── bootstrap.sh           # Main stow bootstrap script
-├── scripts/               # Installation scripts
+├── bootstrap.sh           # Installs base tooling (zsh, zinit, mise, brew, ...)
+├── Makefile               # stow/restow/unstow/check/lint targets
+├── .github/workflows/     # CI: ShellCheck + stow conflict check
+├── scripts/               # Installation scripts (not a stow package)
+├── docs/                  # Notes (not a stow package)
+├── wsl/                   # /etc files for WSL, copied manually (not a stow package)
 ├── zsh/                   # Zsh configuration
 ├── bash/                  # Bash configuration
 ├── git/                   # Git configuration
 ├── tmux/                  # Tmux configuration
 ├── vscode/                # VS Code settings
 ├── shellcheck/            # ShellCheck configuration
-├── opencode/              # OpenCode configuration
 └── [toolname]/            # Other tool configurations
 ```
 
@@ -23,24 +26,22 @@ This repository contains dotfiles managed by GNU Stow. It primarily consists of 
 ### Main Setup Command
 
 ```bash
-# Bootstrap dotfiles using stow
+# Install base tooling
 ./bootstrap.sh
 
-# Or with specific folders
-STOW_FOLDERS="git,tmux,zsh,bin" ./bootstrap.sh
+# Symlink all packages, or only some
+make stow
+make stow PACKAGES="git tmux zsh bin"
 ```
 
 ### Shell Script Linting
 
 ```sh
-# Lint a shell script
-shellcheck script.sh
+# Lint every bash/sh script in the repo (same as CI)
+make lint
 
-# Lint with the project's config (enables quote-safe-variables)
-shellcheck --config .config/shellcheckrc script.sh
-
-# Lint all scripts in a directory
-shellcheck scripts/*.sh
+# Lint a single script with the project's settings
+shellcheck --enable=quote-safe-variables script.sh
 ```
 
 ### Individual Script Installation
@@ -121,8 +122,12 @@ install_package() {
 ### Adding a New Tool Configuration
 
 1. Create a new directory: `mkdir -p toolname`
-2. Add config files to that directory (without the leading `.`)
-3. Run `stow toolname` to symlink
+2. Add config files at the same path they have relative to `$HOME`, keeping the leading `.`
+   (e.g. `toolname/.config/toolname/config.toml`)
+3. Files that must not be linked go in `toolname/.stow-local-ignore` (this replaces stow's
+   default ignore list, so also list `\.git`, `\.gitignore` and `^/README.*`)
+4. Run `make check PACKAGES=toolname`, then `make stow PACKAGES=toolname`
+5. Add the package to the table in `README.md`
 
 ### Testing Changes
 
@@ -140,10 +145,11 @@ stow -R toolname
 stow -D toolname
 ```
 
-### Running ShellCheck on All Scripts
+### Checking for Stow Conflicts
 
 ```sh
-find . -name "*.sh" -exec shellcheck {} \;
+make check                      # against $HOME
+make check TARGET="$(mktemp -d)" # against an empty home, as CI does
 ```
 
 ## Notes for Agents

@@ -9,7 +9,7 @@ typeset -U path PATH
 skip_global_compinit=1
 
 # rustup
-. "$HOME/.cargo/env"
+[[ -f "$HOME/.cargo/env" ]] && . "$HOME/.cargo/env"
 
 # devbox global packages (static instead of `devbox global shellenv` for fast startup;
 # set here so non-interactive shells such as VS Code / Copilot agents also see them)

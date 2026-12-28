@@ -6,7 +6,7 @@ MAIN=main
 
 echo "These branches have been merged into $MAIN and will be deleted:"
 echo
-git branch --merged $MAIN | grep -v "^\* $MAIN"
+git branch --merged "$MAIN" | grep -v "^\* $MAIN"
 echo
 
 read -p "Continue? [y/N] " -n 1 -r
@@ -16,4 +16,4 @@ then
   exit 1
 fi
 
-git branch --merged $MAIN | grep -v "^\* $MAIN" | xargs -n 1 -r git branch -d
+git branch --merged "$MAIN" | grep -v "^\* $MAIN" | xargs -n 1 -r git branch -d

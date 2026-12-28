@@ -1,5 +1,14 @@
-extensions.txt
-install-extensions.sh
-backup-extensions.sh
-sync-vscode-server.sh
-README.md
+# Nothing in this package is stowed: the scripts are run manually and
+# .vscode-server/ is a backup of the Windows settings (see sync-vscode-server.sh).
+# The stowed VS Code server settings live in the vscode-server package.
+^/README\.md$
+^/extensions\.txt$
+^/install-extensions\.sh$
+^/backup-extensions\.sh$
+^/sync-vscode-server\.sh$
+^/\.vscode-server$
+
+# stow built-in defaults (replaced by this file)
+\.git
+\.gitignore
+^/README.*

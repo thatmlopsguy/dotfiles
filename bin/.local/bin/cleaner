@@ -1,9 +1,32 @@
-#!/bin/sh
+#!/usr/bin/env bash
+# Delete shell/REPL histories and cached poetry virtualenvs. Pass -y to skip the prompt.
+set -e
 
-rm -f "${HOME}/.bash_history"*
-rm -f "${HOME}/.zsh_history"
-rm -f "${HOME}/.viminfo.tmp"
-rm -f "${HOME}/.python_history"
-rm -f "${HOME}/.ghc/ghci_history"
-rm -rf "${HOME}/.cache/pypoetry/virtualenvs"
-rm -f "${HOME}/.psql_history"
+targets=(
+    "${HOME}"/.bash_history*
+    "${HOME}/.zsh_history"
+    "${HOME}/.viminfo.tmp"
+    "${HOME}/.python_history"
+    "${HOME}/.ghc/ghci_history"
+    "${HOME}/.cache/pypoetry/virtualenvs"
+    "${HOME}/.psql_history"
+)
+
+existing=()
+for target in "${targets[@]}"; do
+    [[ -e "${target}" ]] && existing+=("${target}")
+done
+
+if [[ ${#existing[@]} -eq 0 ]]; then
+    echo "Nothing to clean"
+    exit 0
+fi
+
+if [[ "${1:-}" != "-y" ]]; then
+    echo "The following will be deleted:"
+    printf '  %s\n' "${existing[@]}"
+    read -r -p "Continue? [y/N] " reply
+    [[ "${reply}" =~ ^[Yy]$ ]] || exit 1
+fi
+
+rm -rf -- "${existing[@]}"

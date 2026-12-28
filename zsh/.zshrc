@@ -119,8 +119,14 @@ _cached_eval() {
 # starship
 _cached_eval starship starship init zsh
 
-# homebrew
-_cached_eval brew /home/linuxbrew/.linuxbrew/bin/brew shellenv
+# homebrew (Linux, Apple Silicon, Intel macOS)
+for _brew in /home/linuxbrew/.linuxbrew/bin/brew /opt/homebrew/bin/brew /usr/local/bin/brew; do
+  if [[ -x "$_brew" ]]; then
+    _cached_eval brew "$_brew" shellenv
+    break
+  fi
+done
+unset _brew
 
 # zoxide
 _cached_eval zoxide zoxide init zsh
@@ -133,7 +139,7 @@ _cached_eval direnv direnv hook zsh
 
 # kubectl and mise are loaded via zinit (OMZP::kubectl, OMZP::mise)
 
-# fnm
+# fnm (not cached: its output contains a per-shell FNM_MULTISHELL_PATH)
 if command -v fnm &> /dev/null; then
     eval "$(fnm env --use-on-cd --shell zsh)"
 fi

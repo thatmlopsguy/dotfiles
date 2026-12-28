@@ -16,13 +16,118 @@ Clone repo to a new machine
 git clone https://github.com/thatmlopsguy/dotfiles.git ~/.dotfiles
 ```
 
-Run `bootstrap.sh` to symlink all the config with `stow`.
+Run `bootstrap.sh` to install the base tooling (zsh, zinit, mise, Homebrew, starship, Rust, uv).
 
 ```bash
 export DOTFILES=~/.dotfiles
 cd $DOTFILES
 ./bootstrap.sh
 ```
+
+Then symlink the configs with `stow` via the `Makefile`:
+
+```bash
+make help                    # list targets
+make check                   # dry run: report conflicts with existing files in $HOME
+make stow                    # symlink every package into $HOME
+make stow PACKAGES="git zsh" # only some packages
+make restow                  # re-link and prune stale links
+make unstow                  # remove the links
+make lint                    # ShellCheck all scripts
+```
+
+`make stow` creates `~/.aws`, `~/.gnupg` and `~/.ssh` (mode `700`) first, so stow links
+individual files into them instead of symlinking the whole directory into this repo.
+
+tmux plugins are managed by [tpm](https://github.com/tmux-plugins/tpm); install it with
+`./scripts/install-tpm.sh`, then press `prefix + I` inside tmux.
+
+## Packages
+
+Every top-level directory except `docs/`, `scripts/` and `wsl/` is a stow package whose
+contents mirror `$HOME`. Files listed in a package's `.stow-local-ignore` are not linked.
+
+| Package | Configures |
+| --- | --- |
+| `R` | R (`.Renviron`, `.Rprofile`) |
+| `alacritty` | Alacritty terminal |
+| `angular` | Angular CLI |
+| `aria2` | aria2 downloader |
+| `atuin` | atuin shell history |
+| `aws` | AWS CLI config, aliases, Amazon Q MCP (credentials are not linked) |
+| `azure` | Azure CLI config and aliases |
+| `bash` | bash startup files, shared `.aliases`, `.exports`, `.functions` |
+| `bat` | bat |
+| `bigquery` | BigQuery `bq` CLI |
+| `bin` | personal scripts in `~/.local/bin` |
+| `btop` | btop |
+| `bun` | Bun |
+| `ccache` | ccache |
+| `claude` | Claude Code settings |
+| `composer` | PHP Composer |
+| `curl` | curl |
+| `dcv` | dcv |
+| `devbox` | devbox global packages |
+| `dig` | dig |
+| `direnv` | direnv |
+| `emacs` | Emacs |
+| `fastfetch` | fastfetch |
+| `fd` | fd ignore file |
+| `gh` | GitHub CLI, gh-dash, gh-copilot |
+| `git` | git config, global ignore/attributes, hooks, per-account includes |
+| `gnupg` | GnuPG (`gpg.conf`, `gpg-agent.conf`, `dirmngr.conf`) |
+| `grype` | grype |
+| `hardeneks` | hardeneks |
+| `hg` | Mercurial |
+| `jj` | Jujutsu |
+| `k9s` | k9s aliases and plugins |
+| `kube` | kubectl color and kuberc |
+| `latex` | latexmk |
+| `lf` | lf file manager |
+| `lfk` | lfk |
+| `lsd` | lsd |
+| `mise` | mise config, tasks and `.tool-versions` |
+| `mozilla` | Firefox profile (`user.js`, `userChrome.css`) |
+| `mpv` | mpv |
+| `nano` | nano |
+| `newsboat` | newsboat feeds and config |
+| `newsraft` | newsraft feeds and config |
+| `nix` | Nix |
+| `npm` | npm (`.npmrc`, global modules dir) |
+| `nuget` | NuGet |
+| `pnpm` | pnpm |
+| `powershell` | Windows PowerShell profile |
+| `procs` | procs |
+| `psql` | psql |
+| `python` | pip, uv, `.pythonrc` (`requirements.txt` is not linked) |
+| `ranger` | ranger |
+| `ripgrep` | ripgrep |
+| `rust` | Cargo |
+| `screen` | GNU screen |
+| `sesh` | sesh |
+| `shell` | readline (`.inputrc`) |
+| `shellcheck` | ShellCheck |
+| `ssh` | nothing linked; holds `config` and `allowed_signers` for manual setup |
+| `starship` | starship prompt |
+| `stern` | stern |
+| `superfile` | superfile |
+| `syft` | syft |
+| `temporal` | Tempo |
+| `tmux` | tmux |
+| `ubuntu` | Ubuntu insights consent |
+| `viddy` | viddy |
+| `vim` | Vim and color schemes |
+| `vscode` | nothing linked; extension list and Windows settings sync scripts |
+| `vscode-server` | VS Code server machine settings and MCP servers |
+| `wget` | wget |
+| `worktrunk` | worktrunk |
+| `xorg` | X11 (`.Xresources`, `.xinitrc`, `.xsession`) |
+| `yarn` | Yarn |
+| `yazi` | yazi |
+| `zathura` | zathura |
+| `zed` | Zed |
+| `zellij` | zellij |
+| `zsh` | zsh startup files (zinit plugins, cached tool init) |
 
 ## Requirements
 

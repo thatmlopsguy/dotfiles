@@ -525,15 +525,15 @@ check_date_staleness() {
     local configured_epoch today_epoch age_days
     configured_epoch=$(date_to_epoch "$configured_date")
     if [[ -z "$configured_epoch" ]]; then
-        record "$tool" $STATUS_WARN "$label (can't parse date)"
+        record "$tool" "$STATUS_WARN" "$label (can't parse date)"
         return
     fi
     today_epoch=$(date +%s)
     age_days=$(( (today_epoch - configured_epoch) / 86400 ))
     if [[ $age_days -gt 14 ]]; then
-        record "$tool" $STATUS_WARN "$label (${age_days} days old, probably stale)"
+        record "$tool" "$STATUS_WARN" "$label (${age_days} days old, probably stale)"
     else
-        record "$tool" $STATUS_OK "$label (${age_days}-day effective cooldown)"
+        record "$tool" "$STATUS_OK" "$label (${age_days}-day effective cooldown)"
     fi
 }
 
@@ -549,9 +549,9 @@ check_pip() {
             [[ -z "${PIP_UPLOADED_PRIOR_TO:-}" ]] && sourced=" (not yet sourced)"
             if [[ "$val" =~ ^P[0-9]+D$ ]]; then
                 local days="${val#P}"; days="${days%D}"
-                record pip $STATUS_OK "PIP_UPLOADED_PRIOR_TO='$val' (${days}-day cooldown) in $profile_file$sourced"
+                record pip "$STATUS_OK" "PIP_UPLOADED_PRIOR_TO='$val' (${days}-day cooldown) in $profile_file$sourced"
             elif [[ "$val" =~ ^P[0-9YMWDTHS]+$ ]]; then
-                record pip $STATUS_OK "PIP_UPLOADED_PRIOR_TO='$val' (duration) in $profile_file$sourced"
+                record pip "$STATUS_OK" "PIP_UPLOADED_PRIOR_TO='$val' (duration) in $profile_file$sourced"
             else
                 check_date_staleness pip "PIP_UPLOADED_PRIOR_TO='$val' in $profile_file$sourced" "$val"
             fi
@@ -564,9 +564,9 @@ check_pip() {
                 days=$(grep -Eo -- '-v-[0-9]+d' "$profile_file" 2>/dev/null | head -1 | sed -e 's/-v-//' -e 's/d//') || true
             fi
             if [[ -n "$days" ]]; then
-                record pip $STATUS_OK "shell wrapper with ${days}-day cooldown in $profile_file"
+                record pip "$STATUS_OK" "shell wrapper with ${days}-day cooldown in $profile_file"
             else
-                record pip $STATUS_OK "shell wrapper with cooldown in $profile_file"
+                record pip "$STATUS_OK" "shell wrapper with cooldown in $profile_file"
             fi
         fi
         return
@@ -576,9 +576,9 @@ check_pip() {
     if [[ -n "${PIP_UPLOADED_PRIOR_TO:-}" ]]; then
         if [[ "$PIP_UPLOADED_PRIOR_TO" =~ ^P[0-9]+D$ ]]; then
             local days="${PIP_UPLOADED_PRIOR_TO#P}"; days="${days%D}"
-            record pip $STATUS_OK "PIP_UPLOADED_PRIOR_TO='$PIP_UPLOADED_PRIOR_TO' (${days}-day cooldown)"
+            record pip "$STATUS_OK" "PIP_UPLOADED_PRIOR_TO='$PIP_UPLOADED_PRIOR_TO' (${days}-day cooldown)"
         elif [[ "$PIP_UPLOADED_PRIOR_TO" =~ ^P[0-9YMWDTHS]+$ ]]; then
-            record pip $STATUS_OK "PIP_UPLOADED_PRIOR_TO='$PIP_UPLOADED_PRIOR_TO' (duration)"
+            record pip "$STATUS_OK" "PIP_UPLOADED_PRIOR_TO='$PIP_UPLOADED_PRIOR_TO' (duration)"
         else
             check_date_staleness pip "PIP_UPLOADED_PRIOR_TO='$PIP_UPLOADED_PRIOR_TO'" "$PIP_UPLOADED_PRIOR_TO"
         fi
@@ -602,7 +602,7 @@ check_pip() {
         local configured_val
         configured_val=$(extract_kv uploaded-prior-to "$pip_conf" || echo "")
         if [[ "$configured_val" =~ ^P[0-9YMWDTHS]+$ ]]; then
-            record pip $STATUS_OK "uploaded-prior-to='$configured_val' (duration) in $pip_conf"
+            record pip "$STATUS_OK" "uploaded-prior-to='$configured_val' (duration) in $pip_conf"
         else
             check_date_staleness pip "uploaded-prior-to=$configured_val in $pip_conf" "$configured_val"
         fi
@@ -615,21 +615,21 @@ check_pip() {
         val=$(extract_kv PIP_UPLOADED_PRIOR_TO "$profile_file" || echo "")
         if [[ "$val" =~ ^P[0-9]+D$ ]]; then
             local days="${val#P}"; days="${days%D}"
-            record pip $STATUS_OK "PIP_UPLOADED_PRIOR_TO='$val' (${days}-day cooldown) in $profile_file (not yet sourced)"
+            record pip "$STATUS_OK" "PIP_UPLOADED_PRIOR_TO='$val' (${days}-day cooldown) in $profile_file (not yet sourced)"
         elif [[ "$val" =~ ^P[0-9YMWDTHS]+$ ]]; then
-            record pip $STATUS_OK "PIP_UPLOADED_PRIOR_TO='$val' (duration) in $profile_file (not yet sourced)"
+            record pip "$STATUS_OK" "PIP_UPLOADED_PRIOR_TO='$val' (duration) in $profile_file (not yet sourced)"
         else
             check_date_staleness pip "PIP_UPLOADED_PRIOR_TO='$val' in $profile_file (not yet sourced)" "$val"
         fi
         return
     fi
 
-    record pip $STATUS_MISSING "no cooldown configured"
+    record pip "$STATUS_MISSING" "no cooldown configured"
 }
 
 check_uv() {
     if [[ -n "${UV_EXCLUDE_NEWER:-}" ]]; then
-        record uv $STATUS_OK "UV_EXCLUDE_NEWER='$UV_EXCLUDE_NEWER'"
+        record uv "$STATUS_OK" "UV_EXCLUDE_NEWER='$UV_EXCLUDE_NEWER'"
         return
     fi
 
@@ -637,7 +637,7 @@ check_uv() {
     if [[ -f "$uv_toml" ]] && grep -q "exclude-newer" "$uv_toml" 2>/dev/null; then
         local val
         val=$(extract_kv exclude-newer "$uv_toml" || echo "")
-        record uv $STATUS_OK "exclude-newer=\"$val\" in $uv_toml"
+        record uv "$STATUS_OK" "exclude-newer=\"$val\" in $uv_toml"
         return
     fi
 
@@ -646,11 +646,11 @@ check_uv() {
        || profile_file=$(find_in_profiles "UV_EXCLUDE_NEWER="); then
         local val
         val=$(extract_kv UV_EXCLUDE_NEWER "$profile_file" || echo "")
-        record uv $STATUS_OK "UV_EXCLUDE_NEWER=\"$val\" in $profile_file (not yet sourced)"
+        record uv "$STATUS_OK" "UV_EXCLUDE_NEWER=\"$val\" in $profile_file (not yet sourced)"
         return
     fi
 
-    record uv $STATUS_MISSING "no cooldown configured"
+    record uv "$STATUS_MISSING" "no cooldown configured"
 }
 
 check_npmrc_key() {
@@ -659,7 +659,7 @@ check_npmrc_key() {
     local val
     if [[ -f "$npmrc" ]]; then
         if val=$(extract_kv "$key" "$npmrc"); then
-            record "$tool" $STATUS_OK "${key}=$val in $npmrc"
+            record "$tool" "$STATUS_OK" "${key}=$val in $npmrc"
             return 0
         fi
     fi
@@ -677,9 +677,9 @@ check_npm() {
     if [[ -f "$npmrc" ]]; then
         if val=$(extract_kv min-release-age "$npmrc"); then
             if [[ -n "$npm_major" ]] && [[ "$npm_major" -lt 11 ]]; then
-                record npm $STATUS_WARN "min-release-age=$val in $npmrc but npm ${npm_major}.x does not enforce it (need >= 11)"
+                record npm "$STATUS_WARN" "min-release-age=$val in $npmrc but npm ${npm_major}.x does not enforce it (need >= 11)"
             else
-                record npm $STATUS_OK "min-release-age=$val in $npmrc"
+                record npm "$STATUS_OK" "min-release-age=$val in $npmrc"
             fi
             return
         fi
@@ -688,22 +688,22 @@ check_npm() {
     if [[ -n "$npm_major" ]]; then
         val=$(npm config get min-release-age 2>/dev/null || true)
         if [[ -n "$val" && "$val" != "undefined" ]]; then
-            record npm $STATUS_OK "min-release-age=$val (npm config)"
+            record npm "$STATUS_OK" "min-release-age=$val (npm config)"
             return
         fi
     fi
 
-    record npm $STATUS_MISSING "no cooldown configured"
+    record npm "$STATUS_MISSING" "no cooldown configured"
 }
 
 check_pnpm() {
     check_npmrc_key pnpm minimum-release-age && return
-    record pnpm $STATUS_MISSING "no cooldown configured"
+    record pnpm "$STATUS_MISSING" "no cooldown configured"
 }
 
 check_yarn() {
     if [[ -n "${YARN_NPM_MINIMAL_AGE_GATE:-}" ]]; then
-        record yarn $STATUS_OK "YARN_NPM_MINIMAL_AGE_GATE=${YARN_NPM_MINIMAL_AGE_GATE} ($(minutes_to_days "$YARN_NPM_MINIMAL_AGE_GATE")d)"
+        record yarn "$STATUS_OK" "YARN_NPM_MINIMAL_AGE_GATE=${YARN_NPM_MINIMAL_AGE_GATE} ($(minutes_to_days "$YARN_NPM_MINIMAL_AGE_GATE")d)"
         return
     fi
 
@@ -712,11 +712,11 @@ check_yarn() {
        || profile_file=$(find_in_profiles "YARN_NPM_MINIMAL_AGE_GATE="); then
         local val
         val=$(extract_kv YARN_NPM_MINIMAL_AGE_GATE "$profile_file" || echo "")
-        record yarn $STATUS_OK "YARN_NPM_MINIMAL_AGE_GATE=$val ($(minutes_to_days "$val")d) in $profile_file (not yet sourced)"
+        record yarn "$STATUS_OK" "YARN_NPM_MINIMAL_AGE_GATE=$val ($(minutes_to_days "$val")d) in $profile_file (not yet sourced)"
         return
     fi
 
-    record yarn $STATUS_MISSING "no cooldown configured (check per-project .yarnrc.yml)"
+    record yarn "$STATUS_MISSING" "no cooldown configured (check per-project .yarnrc.yml)"
 }
 
 check_bun() {
@@ -724,32 +724,32 @@ check_bun() {
     if [[ -f "$bunfig" ]]; then
         local val
         if val=$(extract_kv minimumReleaseAge "$bunfig"); then
-            record bun $STATUS_OK "minimumReleaseAge=\"$val\" in $bunfig"
+            record bun "$STATUS_OK" "minimumReleaseAge=\"$val\" in $bunfig"
             return
         fi
     fi
 
-    record bun $STATUS_MISSING "no cooldown configured"
+    record bun "$STATUS_MISSING" "no cooldown configured"
 }
 
 check_deno() {
     local profile_file
     if profile_file=$(find_in_profiles "cooldowns:deno:start"); then
-        record deno $STATUS_OK "aliases configured in $profile_file"
+        record deno "$STATUS_OK" "aliases configured in $profile_file"
         return
     fi
 
-    record deno $STATUS_MISSING "no cooldown configured (deno only supports CLI flags)"
+    record deno "$STATUS_MISSING" "no cooldown configured (deno only supports CLI flags)"
 }
 
 check_cargo() {
     if ! cargo install --list 2>/dev/null | grep -q '^cargo-cooldown '; then
-        record cargo $STATUS_WARN "cargo-cooldown crate is not installed"
+        record cargo "$STATUS_WARN" "cargo-cooldown crate is not installed"
         return
     fi
 
     if [[ -n "${COOLDOWN_MINUTES:-}" ]]; then
-        record cargo $STATUS_OK "COOLDOWN_MINUTES=$COOLDOWN_MINUTES ($(minutes_to_days "$COOLDOWN_MINUTES")d)"
+        record cargo "$STATUS_OK" "COOLDOWN_MINUTES=$COOLDOWN_MINUTES ($(minutes_to_days "$COOLDOWN_MINUTES")d)"
         return
     fi
 
@@ -758,11 +758,11 @@ check_cargo() {
        || profile_file=$(find_in_profiles "COOLDOWN_MINUTES="); then
         local val
         val=$(extract_kv COOLDOWN_MINUTES "$profile_file" || echo "")
-        record cargo $STATUS_OK "COOLDOWN_MINUTES=$val ($(minutes_to_days "$val")d) in $profile_file (not yet sourced)"
+        record cargo "$STATUS_OK" "COOLDOWN_MINUTES=$val ($(minutes_to_days "$val")d) in $profile_file (not yet sourced)"
         return
     fi
 
-    record cargo $STATUS_MISSING "no cooldown configured"
+    record cargo "$STATUS_MISSING" "no cooldown configured"
 }
 
 tool_is_relevant() {

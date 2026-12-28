@@ -1,2 +1,8 @@
-.ssh/config
-allow_signers
+# Not stowed: the SSH config is machine-specific and copied manually
+^/\.ssh/config$
+^/allowed_signers$
+
+# stow built-in defaults (replaced by this file)
+\.git
+\.gitignore
+^/README.*
