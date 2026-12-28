@@ -51,6 +51,58 @@ _zinit_compinit() {
   zicdreplay -q
 }
 
+# fzf-tab: replace the completion menu with fzf. It must load after compinit, and
+# the zstyles are set in atload so they override OMZL::completion (menu select).
+_fzf_tab_setup() {
+  zstyle ':completion:*' menu no
+  zstyle ':completion:*:*:*:*:*' menu no
+  zstyle ':completion:*:descriptions' format '[%d]'
+  zstyle ':completion:*:git-checkout:*' sort false
+  zstyle ':fzf-tab:*' switch-group '<' '>'
+  zstyle ':fzf-tab:*' fzf-flags --bind=ctrl-/:toggle-preview
+  zstyle ':fzf-tab:complete:(z|pushd|eza|ls|ll|la|lt):*' fzf-preview \
+    'eza -1 --all --color=always --icons=always $realpath'
+  zstyle ':fzf-tab:complete:(cat|bat|less|vim|nvim|nano|code|cp|mv|rm|source|.):*' fzf-preview \
+    '[[ -d $realpath ]] && eza -1 --all --color=always --icons=always $realpath || bat --color=always --style=numbers --line-range :200 $realpath 2>/dev/null'
+  zstyle ':fzf-tab:complete:git-(add|diff|restore):*' fzf-preview \
+    'git diff --color=always -- $word | delta --width=$FZF_PREVIEW_COLUMNS'
+  zstyle ':fzf-tab:complete:git-(checkout|switch|log):*' fzf-preview \
+    'git log --graph --color=always --format="%C(auto)%h%d %s %C(green)(%cr)" -n 50 $word'
+  zstyle ':fzf-tab:complete:(kill|ps):argument-rest' fzf-preview \
+    '[[ $group == "[process ID]" ]] && ps --pid=$word -o cmd --no-headers -w -w'
+  zstyle ':fzf-tab:complete:(kill|ps):argument-rest' fzf-flags --preview-window=down:3:wrap
+  zstyle ':fzf-tab:complete:(-parameter-|-brace-parameter-|export|unset|expand):*' fzf-preview \
+    'echo ${(P)word}'
+
+  zle -N _fzf_tab_or_native_cd_complete
+  bindkey -M emacs '^I' _fzf_tab_or_native_cd_complete
+  bindkey -M viins '^I' _fzf_tab_or_native_cd_complete
+}
+
+# Keep cd completion in the native Zsh menu; fzf-tab hooks and menu styles must be off while it runs.
+_fzf_tab_or_native_cd_complete() {
+  local -a words=(${(z)LBUFFER})
+  if [[ $words[1] != cd ]]; then
+    zle fzf-tab-complete
+    return
+  fi
+
+  local ret=0
+  disable-fzf-tab
+  zstyle ':completion:*' menu select
+  zstyle ':completion:*:*:*:*:*' menu select
+  {
+    zle menu-select || ret=$?
+  } always {
+    zstyle ':completion:*' menu no
+    zstyle ':completion:*:*:*:*:*' menu no
+    enable-fzf-tab
+    bindkey -M emacs '^I' _fzf_tab_or_native_cd_complete
+    bindkey -M viins '^I' _fzf_tab_or_native_cd_complete
+  }
+  return ret
+}
+
 # Needed before the first prompt (history is read right after .zshrc)
 zinit for \
   OMZL::history.zsh \
@@ -73,7 +125,9 @@ zinit wait lucid for \
   OMZP::history \
   OMZP::mise \
   atload'_zinit_compinit; [[ -f ~/.aliases ]] && source ~/.aliases' \
-    zdharma-continuum/null
+    zdharma-continuum/null \
+  atload'_fzf_tab_setup' \
+    Aloxaf/fzf-tab
 
 # Optional plugins (uncomment to enable)
 # zinit wait lucid for \
@@ -113,8 +167,8 @@ _cached_eval() {
   source "$cache"
 }
 
-# Set up fzf key bindings and fuzzy completion
-[ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
+# fzf key bindings (Ctrl-T, Ctrl-R, Alt-C) and `**<TAB>` completion
+_cached_eval fzf fzf --zsh
 
 # starship
 _cached_eval starship starship init zsh
