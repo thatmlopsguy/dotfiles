@@ -131,9 +131,21 @@ export ASDF_DIR="$HOME/.asdf"
 # Ripgrep
 export RIPGREP_CONFIG_PATH="$HOME/.config/ripgrep/.ripgreprc"
 
-# fzf
-export FZF_DEFAULT_COMMAND="fd --type file --color=always"
-export FZF_DEFAULT_OPTS="--ansi"
+# fzf (https://junegunn.github.io/fzf/shell-integration/)
+# fd lists entries, including hidden ones, honouring .gitignore and ~/.config/fd/ignore
+export FZF_DEFAULT_COMMAND="fd --type file --hidden --follow --exclude .git --color=always"
+export FZF_DEFAULT_OPTS="--ansi --height=60% --layout=reverse --border --info=inline-right --bind='ctrl-/:toggle-preview'"
+# Preview: eza tree for directories, bat for files
+FZF_PREVIEW="[ -d {} ] && eza --tree --level=2 --all --color=always --icons=always {} | head -200 || bat --style=numbers --color=always --line-range :500 {} 2>/dev/null"
+export FZF_PREVIEW
+# Ctrl-T: paste selected files/dirs
+export FZF_CTRL_T_COMMAND="fd --hidden --follow --exclude .git --color=always"
+export FZF_CTRL_T_OPTS="--preview '$FZF_PREVIEW'"
+# Alt-C: cd into the selected directory
+export FZF_ALT_C_COMMAND="fd --type directory --hidden --follow --exclude .git --color=always"
+export FZF_ALT_C_OPTS="--preview 'eza --tree --level=2 --all --color=always --icons=always {} | head -200'"
+# Ctrl-R: '?' shows the full (wrapped) command
+export FZF_CTRL_R_OPTS="--preview 'echo {}' --preview-window=down:3:hidden:wrap --bind='?:toggle-preview'"
 
 # python
 # pip only runs in a virtual environment

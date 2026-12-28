@@ -207,3 +207,64 @@ function devbox() {
     command devbox "$@"
   fi
 }
+
+# ------------------------------------------------------------------------------
+# fzf
+# ------------------------------------------------------------------------------
+# `**<TAB>` completion lists candidates with fd (hidden files, respects .gitignore)
+function _fzf_compgen_path() {
+  fd --hidden --follow --exclude .git . "$1"
+}
+
+function _fzf_compgen_dir() {
+  fd --type directory --hidden --follow --exclude .git . "$1"
+}
+
+# Per-command previews for `**<TAB>` completion
+function _fzf_comprun() {
+  local command="$1"
+  shift
+  case "$command" in
+    cd)           fzf --preview 'eza --tree --level=2 --all --color=always --icons=always {} | head -200' "$@" ;;
+    export|unset) fzf --preview "eval 'echo \${}'" "$@" ;;
+    ssh)          fzf --preview 'dig +short {}' "$@" ;;
+    *)            fzf --preview "$FZF_PREVIEW" "$@" ;;
+  esac
+}
+
+# Checkout a local or remote branch (most recent first) with a log preview
+function fco() {
+  local branch
+  branch=$(git for-each-ref --sort=-committerdate refs/heads refs/remotes \
+      --format='%(if:equals=HEAD)%(refname:lstrip=-1)%(then)%(else)%(refname:short)%(end)' |
+    grep . |
+    fzf --no-multi --prompt='checkout> ' \
+      --preview 'git log --graph --color=always --format="%C(auto)%h%d %s %C(green)(%cr)" -n 50 {}') || return
+  if git show-ref --verify --quiet "refs/heads/$branch"; then
+    git switch "$branch"
+  else
+    git switch --track "$branch"
+  fi
+}
+
+# Browse the commit log; preview shows the commit through delta, enter opens it
+function flog() {
+  local show='echo {} | grep -o "[a-f0-9]\{7,\}" | head -1 | xargs -r git show --color=always | delta'
+  git log --graph --color=always --format='%C(auto)%h%d %s %C(green)(%cr) %C(bold blue)<%an>%Creset' "$@" |
+    fzf --no-sort --tiebreak=index --prompt='log> ' \
+      --preview "$show --width=\$FZF_PREVIEW_COLUMNS" \
+      --bind "enter:execute($show --paging=always)"
+}
+
+# Stage changed/untracked files; preview shows the diff (or the file if untracked)
+function fadd() {
+  local file
+  git -c color.status=always status --short --untracked-files=all |
+    fzf --multi --prompt='add> ' \
+      --preview 'git diff --color=always -- {-1} | delta --width=$FZF_PREVIEW_COLUMNS | grep . || bat --color=always --style=numbers {-1}' |
+    awk '{print $NF}' |
+    while IFS= read -r file; do
+      git add -- "$file"
+    done
+  git status --short
+}

@@ -15,7 +15,7 @@
 	c = commit
 	cm = commit -m
 	co = checkout
-	cob = !git checkout $(git branch | fzf)
+	cob = "!git branch --sort=-committerdate --format='%(refname:short)' | fzf --no-multi --preview 'git log --oneline --graph --color=always -n 30 {}' | xargs -r git checkout"
 	d = diff
 	ds = diff --staged
 	p = push

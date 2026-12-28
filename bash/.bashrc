@@ -136,8 +136,10 @@ fi
 # starship
 eval "$(starship init bash)"
 
-# Set up fzf, if it's installed
-[ -f ~/.fzf.bash ] && source ~/.fzf.bash
+# fzf key bindings (Ctrl-T, Ctrl-R, Alt-C) and `**<TAB>` completion
+if command -v fzf &>/dev/null; then
+    eval "$(fzf --bash)"
+fi
 
 # homebrew
 eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"

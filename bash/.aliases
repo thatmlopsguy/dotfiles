@@ -32,7 +32,6 @@ alias dev='cd "${HOME}/code"'
 alias weather='curl wttr.in'
 alias pbcopy='xclip -selection clipboard'
 alias pbpaste='xclip -selection clipboard -o'
-alias fzf="fzf --preview 'bat --style=numbers --color=always --line-range :500 {}'"
 alias lpath='echo $PATH | tr ":" "\n"' # list the PATH separated by new lines
 alias spf="superfile"
 

@@ -148,7 +148,11 @@ The configs (VS Code, alacritty) use `MesloLGS NF`. When using VS Code with WSL,
 This is a long list, so here is a table of content with tl;dr summaries:
 
 - [starship](https://starship.rs/) - great cross shell prompt that requires no setup
-- [fzf](https://github.com/junegunn/fzf) - general-purpose fuzzy search
+- [fzf](https://github.com/junegunn/fzf) - general-purpose fuzzy search, integrated with:
+  - `Ctrl-T` (files, bat/eza preview), `Alt-C` (cd, eza tree preview), `Ctrl-R` (history, `?` for full command), `**<Tab>` completion via fd
+  - [fzf-tab](https://github.com/Aloxaf/fzf-tab) - zsh Tab completion through fzf with previews (`<`/`>` switch groups)
+  - git helpers: `fco` (checkout local/remote branch), `flog` (browse log with delta), `fadd` (stage files), `git cob`
+  - `Ctrl-/` toggles the preview everywhere
 - [lf](https://github.com/gokcehan/lf) - terminal file manager
 - [yazi](https://github.com/sxyazi/yazi) - terminal file manager
 - [tokei](https://github.com/XAMPPRocky/tokei) - count your code, quickly (replacement for cloc).
