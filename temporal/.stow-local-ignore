@@ -1,0 +1,8 @@
+# Not stowed: the tempo CLI writes profiles and API keys into config.yaml, so a
+# symlink would put secrets in this repo. Copy it manually as a starting point.
+^/\.config/tempo/config\.yaml$
+
+# stow built-in defaults (replaced by this file)
+\.git
+\.gitignore
+^/README.*
